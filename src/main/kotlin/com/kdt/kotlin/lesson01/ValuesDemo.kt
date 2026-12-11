@@ -16,4 +16,12 @@ fun main() {
     println("실수 나눗셈=${5.toDouble() / 2}")
     println("문자열 안에서 계산= ${page + 1}")
     println("계산하지 않는 문자열= $page + 1")
+
+//    val nickname: String = null <- 에러
+    // 이런 경우 아래처럼 한다.
+    val nickname: String? = null
+
+    val length: Int? = nickname?.length
+
+    val displayLength: Int = nickname?.length ?: 0
 }
