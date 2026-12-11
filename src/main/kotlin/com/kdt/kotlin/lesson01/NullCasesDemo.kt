@@ -38,4 +38,8 @@ fun titleLength(value: Any?) : Int{
 }
 
 //fun titleOrFallback(value:Any?): String = (value as? String) ?: "제목 없음"
+//fun titleOrFallback(value:Any?): String = (42 as? String) ?: throw IllegalArgumentException("good")
 fun titleOrFallback(value:Any?): String = (42 as? String) ?: 42.toString()
+
+// Any는 Java의 Object와 비슷하다 (단, Any는 null 불가 → null까지 받으려면 Any?)
+// Unit은 Java의 void와 비슷하다 (반환 타입에서 생략 가능)
