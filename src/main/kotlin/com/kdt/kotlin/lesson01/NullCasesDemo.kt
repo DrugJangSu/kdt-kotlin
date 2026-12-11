@@ -14,4 +14,28 @@ fun main() {
     println("공백 문자열 isEmpty=${spaces.isEmpty()}")
     println("공백 문자열 isBlank=${spaces.isBlank()}")
     println("null isNullOrBlank=${missing.isNullOrBlank()}")
+
+//    val message = if(page==0) "첫페이지" else "다음 페이지"
+
 }
+
+fun statusText(status:Int):String = when(status) {
+    200 -> "조회 성공"
+    201 -> "저장 성공"
+    404 -> "게시글 없음"
+    else -> "기타응답"
+}
+
+fun nicknameLength(nickname:String?):Int{
+    return nickname?.length ?: 0
+}
+
+fun titleLength(value: Any?) : Int{
+    if (value !is String) {
+        return 0
+    }
+    return value.length
+}
+
+//fun titleOrFallback(value:Any?): String = (value as? String) ?: "제목 없음"
+fun titleOrFallback(value:Any?): String = (42 as? String) ?: 42.toString()
