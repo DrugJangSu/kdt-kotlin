@@ -10,4 +10,8 @@ fun main() {
     post.body = "수정한 본문"
     println("변경 후 본문=${post.body}")
 
+    val draft = DraftPost("커피 원두 소개", "오늘 입고한 원두입니다.")
+    println(draft.title)
+    println(draft.body)
+
 }

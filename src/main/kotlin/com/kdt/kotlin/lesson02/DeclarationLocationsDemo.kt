@@ -17,7 +17,7 @@ object PostRules {
 }
 
 class DraftPost(title: String, val body: String) {
-    val title: String = title;
+    val title: String = title
 
     init {
         validateTitle(this.title)
