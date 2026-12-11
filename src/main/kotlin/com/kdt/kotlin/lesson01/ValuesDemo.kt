@@ -24,4 +24,6 @@ fun main() {
     val length: Int? = nickname?.length
 
     val displayLength: Int = nickname?.length ?: 0
+
+    nickname.isNullOrBlank()
 }
