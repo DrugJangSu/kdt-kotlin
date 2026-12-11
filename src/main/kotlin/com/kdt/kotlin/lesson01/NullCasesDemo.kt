@@ -43,3 +43,9 @@ fun titleOrFallback(value:Any?): String = (42 as? String) ?: 42.toString()
 
 // Any는 Java의 Object와 비슷하다 (단, Any는 null 불가 → null까지 받으려면 Any?)
 // Unit은 Java의 void와 비슷하다 (반환 타입에서 생략 가능)
+
+// Nothing: 이 함수는 절대 정상적으로 끝나지 않는다는 뜻.
+// 무조건 예외를 던지기 때문에 돌아오는 일이 없다. (예외 처리가 아니라 예외 발생 역할)
+fun stopWithMessage(message:String) : Nothing {
+    throw IllegalStateException(message)
+}
