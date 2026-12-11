@@ -14,5 +14,6 @@ fun main() {
     println("Long으로 반환한 값=$limit")
     println("정수 나눗셈=${5/2}")
     println("실수 나눗셈=${5.toDouble() / 2}")
-
+    println("문자열 안에서 계산= ${page + 1}")
+    println("계산하지 않는 문자열= $page + 1")
 }
