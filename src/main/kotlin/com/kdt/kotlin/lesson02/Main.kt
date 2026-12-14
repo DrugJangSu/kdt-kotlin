@@ -6,8 +6,13 @@ object PostRules {
     const val MAX_TITLE = 20
 }
 
-class DraftPost(title: String, val body: String) {
-    var title: String = title
+interface Titled {
+    val title: String
+}
+
+
+class DraftPost(title: String, val body: String) : Titled {
+    override var title: String = title
         private set(value) {
             validateTitle(value)
             field = value
@@ -23,19 +28,33 @@ class DraftPost(title: String, val body: String) {
 
     private fun validateTitle(value: String) {
         require(value.isNotBlank()) { "제목을 입력해 주세요." }
-        require(value.length <= PostRules.MAX_TITLE) { "제목은 20자 이내로 입력해 주세요." }
+        require(value.length <= PostRules.MAX_TITLE) { "제목은 20자 이내로 입력해주세요." }
     }
+
 }
 
-fun main() {
-    val draft = DraftPost("커피 원두 소개", "오늘 입고한 원두입니다.")
-    draft.rename("오늘의 원두")
-    println("정상 변경=${draft.title}")
+data class PostSummary(val id: Long, override val title: String, val loginId: String) : Titled {
+    val preview: String
+        get() = title.take(8)
 
-    try {
-        draft.rename("   ")
-    } catch (ex: IllegalArgumentException) {
-        println("변경 거절=${ex.message}")
+    companion object {
+        fun from(draft: DraftPost, id: Long, loginId: String): PostSummary = PostSummary(id, draft.title, loginId)
     }
-    println("거절 후 제목=${draft.title}")
+
+}
+
+
+fun main() {
+    val draft = DraftPost("오늘의 원두", "본문")
+    val summary = PostSummary.from(draft, 1L, "shop01")
+    val draftTitle: Titled = draft
+    val summaryTitle: Titled = summary
+
+    println("초안에서 읽기=${draftTitle.title}")
+    println("요약에서 읽기=${summaryTitle.title}")
+    draft.rename("새 제목")
+
+    println("변경한 초안=${draftTitle.title}")
+    println("기존 요약=${summaryTitle.title}")
+
 }
