@@ -10,19 +10,22 @@ class Post(title: String, val body: String) {
             validateTitle(value)
             field = value
         }
+
     init {
         validateTitle(this.title)
     }
+
     fun rename(newTitle: String) {
         title = newTitle
     }
+
     private fun validateTitle(value: String) {
-        require(value.isNotBlank()) {"제목을 입력해 주세요."}
-        require(value.length <= PostRules.MAX_TITLE) {"제목은 20자 이내로 입력해 주세요."}
+        require(value.isNotBlank()) { "제목을 입력해 주세요." }
+        require(value.length <= PostRules.MAX_TITLE) { "제목은 20자 이내로 입력해 주세요." }
     }
 }
 
-fun safeUpdateTitle(post: Post, input: Any?) : String {
+fun safeUpdateTitle(post: Post, input: Any?): String {
     if (input == null) {
         return "제목이 없습니다."
     }
