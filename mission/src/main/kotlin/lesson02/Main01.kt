@@ -1,4 +1,4 @@
-package mission02
+package lesson02
 
 object PostRules {
     const val MAX_TITLE = 20
