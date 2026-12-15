@@ -1,4 +1,4 @@
-package lesson03 // 이 파일이 속한 패키지
+package mission03 // 이 파일이 속한 패키지
 
 import com.kdt.kotlin.lesson02.PostSummary // 메인 프로젝트의 PostSummary 사용
 import com.kdt.kotlin.lesson02.Titled // 메인 프로젝트의 Titled 사용

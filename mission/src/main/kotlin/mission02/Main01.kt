@@ -1,4 +1,4 @@
-package lesson02 // 이 파일이 속한 패키지
+package mission02 // 이 파일이 속한 패키지
 
 object PostRules { // 규칙 모음 객체(하나만 존재)
     const val MAX_TITLE = 20 // 제목 최대 글자 수
