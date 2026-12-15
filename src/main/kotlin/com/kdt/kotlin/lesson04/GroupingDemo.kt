@@ -20,4 +20,6 @@ fun main() { // 프로그램 시작점
 
     val sizes = byAuthor.mapValues {(_, values) -> values.size} // mapValues: key는 그대로 두고 값만 바꾼다 (글 목록 -> 글 개수). _는 쓰지 않는 key를 뜻한다
     println(sizes) // 작성자별 글 개수 출력 -> {shop01=2, shop02=1}
+
+    val directCounts: Map<String, Int> = posts.groupingBy {it.loginId}.eachCount(); // groupingBy + eachCount: 목록을 만들지 않고 기준값(loginId)별 개수만 바로 센다 -> {shop01=2, shop02=1}
 }
