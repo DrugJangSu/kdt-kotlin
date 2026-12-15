@@ -16,5 +16,5 @@ fun main() { // 프로그램 시작점
     titles.forEach { title -> println("제목 출력=$title")} // forEach: 원소마다 한 번씩 코드를 실행한다. 여기서는 title이라는 이름을 직접 붙였다
     println("원본 건수=${posts.size}") // filter/map은 원본을 바꾸지 않으므로 여전히 3
 
-    val converted: List<Long> = listOf("1", "x", "2").mapNotNull {it.toLongOrNull()}
+    val converted: List<Long> = listOf("1", "x", "2").mapNotNull {it.toLongOrNull()} // mapNotNull: 변환 결과가 null(숫자가 아닌 "x")인 원소는 버리고 모은다 -> [1, 2]
 }
